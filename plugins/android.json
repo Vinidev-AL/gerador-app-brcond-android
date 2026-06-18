@@ -1,0 +1,99 @@
+{
+  "prepare_queue": {
+    "installed": [],
+    "uninstalled": []
+  },
+  "config_munge": {
+    "files": {}
+  },
+  "installed_plugins": {
+    "cordova-plugin-dialogs": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-network-information": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-vibration": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-wkwebview-clearcache": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-device-name": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-screen-orientation": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-x-socialsharing": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-file-opener2": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-camera-preview": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-app-version": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-inappbrowser": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-ionic-keyboard": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-statusbar": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-ui-sounds": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-camera": {
+      "ANDROIDX_CORE_VERSION": "1.6.+",
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-badge": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-cache-clear": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-android-notch": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-geolocation": {
+      "GPS_REQUIRED": "true",
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-media": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-media-capture": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cc.fovea.cordova.openwith": {
+      "ANDROID_MIME_TYPE": "*/*",
+      "ANDROID_EXTRA_ACTIONS": " ",
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-launch-review": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-qrscanner": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    }
+  },
+  "dependent_plugins": {
+    "cordova-plugin-file": {
+      "ANDROIDX_WEBKIT_VERSION": "1.4.0",
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "es6-promise-plugin": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    },
+    "cordova-plugin-device": {
+      "PACKAGE_NAME": "br.com.garantcon.app"
+    }
+  }
+}

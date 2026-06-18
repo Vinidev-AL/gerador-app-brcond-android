@@ -1,0 +1,17 @@
+// build-extras.gradle
+// This file is automatically included by Cordova
+
+// Force correct versions for compatibility with AGP 8.7.3
+ext {
+    // Override Google Services version
+    if (project.hasProperty('cordovaConfig')) {
+        cordovaConfig.GRADLE_PLUGIN_GOOGLE_SERVICES_VERSION = '4.4.2'
+    }
+}
+
+// Add compileSdkVersion at android block level
+android {
+    compileSdkVersion 35
+}
+
+println "build-extras.gradle: Forcing Google Services 4.4.2 and compileSdkVersion 35"

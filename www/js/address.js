@@ -1,0 +1,1 @@
+var RemoteURL="https://www.brcondominio.com.br/br1/app/";var AppMobile=true;

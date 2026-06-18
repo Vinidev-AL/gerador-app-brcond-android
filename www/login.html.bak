@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br" ng-app="login-app">
+
+<head>
+  <link href="css/font.css" rel="stylesheet">
+
+  <!-- Styles -->
+
+  <link href="css/style.css" rel="stylesheet">
+
+
+
+  <script>
+  (function pollOnlineStatus() {
+    setTimeout(async () => {
+      const result = await checkOnlineStatus();
+      if(result) {
+        window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4';
+      } else {
+        alert('Ops me parece que estou desconectado da Internet,\n\nVerifique se está conectado ao WiFi ou a sua Rede Móvel.\n\nVerifique também se o Aplicativo tem permissão para acessar a rede móvel nas configurações do seu dispositivo.');
+      }
+      //const statusDisplay = document.getElementById("status");
+      //statusDisplay.textContent = result ? "Online" : "OFFline";
+
+      pollOnlineStatus(); // self-calling timeout is better than setInterval for this
+    }, 3000);
+  })()
+
+
+  const checkOnlineStatus = () => {
+    return new Promise(async (resolve) => {
+      let resolved = false;
+      // requests longer than 5s are considered "offline"
+      const timer = setTimeout(() => {
+        resolved = true;
+        resolve(false);
+      }, 5000);
+
+      try {
+        const online = await fetch("https://www.brcondominio.com.br/br1/app/images/1px_transp.png",
+          {
+            method: "GET",
+            mode: "no-cors",
+            cache: "no-cache"
+          }
+        );
+        clearTimeout(timer);
+        if (!resolved) {
+          resolve(online.status == 0); // either true or false
+        }
+      } catch (err) {
+        if (!resolved) {
+          resolve(false); // definitely offline
+        }
+      }
+    });
+  };
+
+
+
+  </script>
+
+</head>
+
+<body >
+
+  <div class="spinnerLoader" >
+    <div class="bounce1"></div>
+    <div class="bounce2"></div>
+    <div class="bounce3"></div>
+  </div>
+</body>
+</html>

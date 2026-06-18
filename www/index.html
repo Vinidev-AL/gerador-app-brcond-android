@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src null 'self' data: gap: https://www.brcondominio.com.br https://brcondominio.com.br; style-src 'self' https://www.brcondominio.com.br 'unsafe-inline' 'unsafe-eval'; script-src 'self' https://www.brcondominio.com.br https://ajax.cloudflare.com 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://www.brcondominio.com.br 'unsafe-inline' 'unsafe-eval' ">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport"
+        content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, target-densitydpi=medium-dpi, width=device-width, height=device-height" />
+    <meta charset="utf-8">
+    <meta name="description" content="App BRCondominio">
+    <meta name="keywords" content="condomino, app, condominio, brcondominio">
+    <title>Dashboard &mdash; BRCondomínio</title>
+    <link href="css/font.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="fonts/fontawesome/css/fontawesome.min.css" rel="stylesheet">
+    <link href="fonts/fontawesome/css/fa-regular.min.css" rel="stylesheet">
+    <link href="fonts/fontawesome/css/fa-solid.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="https://www.brcondominio.com.br/br1/app/css/app.css" rel="stylesheet">
+    <link href="css/datetimepicker.css" rel="stylesheet">
+    <link href="css/photoswipe.css" rel="stylesheet">
+    <link href="css/photoswipe-default-skin/default-skin.css" rel="stylesheet">
+    <link href="css/swiper.css" rel="stylesheet">
+    <link href="css/ionicons.css" rel="stylesheet">
+    <link href="css/lity.css" rel="stylesheet">
+    <link href="css/material-icons.css" rel="stylesheet">
+    <link href="css/perfect-scrollbar.css" rel="stylesheet">
+    <link href="css/rzslider.min.css" rel="stylesheet">
+    <link href="css/colorPickerStyle.css" rel="stylesheet">
+    <link href="css/daygrid_main.min.css" rel="stylesheet">
+    <link href="css/list_main.min.css" rel="stylesheet">
+    <link href="css/main.min.css" rel="stylesheet">
+    <link href="css/timegrid_main.min.css" rel="stylesheet">
+    <link href="css/bootstrap-colorpicker.min.css" rel="stylesheet">
+    <link href="css/cropper.css" rel="stylesheet">
+    <link href="css/angular-bootstrap-calendar.min.css" rel="stylesheet">
+    <link href="css/icofont.min.css" rel="stylesheet">
+    <link href="https://www.brcondominio.com.br/br1/app/index.tpl.css" rel="stylesheet">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" href="images/favicon.png">
+</head>
+
+<body ng-class="{'sidebar-folded':SBF,'':!SBF}" id="AppController" ng-controller="AppController" ng-app="app-WebApp"
+    ng-init="getCrypto(0,false);filter_box = true;" style="padding: 0px;">
+    <div class="position-absolute container-fluid "
+        ng-show="(dados.CONTROLE.STATUS===0 && dados.CONTROLE.REDIRECIONA===1) || (modalAlertShow)">
+        <div class="col-12 alerts alert camerapadding alert-{{dados.CONTROLE.TIPO_MENSAGEM}} float-right fade show position-fixed fixed-top sticky-top"
+            role="alert"> <button ng-hide="promptReload" type="button" class="close" aria-hidden="true" data-dismiss=""
+                arial-label="Fechar" ng-click="dados.CONTROLE.STATUS=-1;modalAlertShow=false;promptReload=false;"> <span
+                    aria-hidden="true">&times;</span> </button> <button ng-show="promptReload" type="button"
+                class="close" aria-hidden="true" data-dismiss="" arial-label="Fechar"
+                ng-click="dados.CONTROLE.STATUS=-1;modalAlertShow=false;promptReload=false;goHome();"> <span
+                    aria-hidden="true">&times;</span> </button>
+            <h4 class="alert-heading" ng-bind-html="dados.CONTROLE.STATUS>0?'Sucesso':'Alerta'">
+                {{dados.CONTROLE.STATUS>0?'Sucesso':'Alerta'}} </h4>
+            <p ng-bind-html="dados.CONTROLE.RESPOSTA"></p>
+            <p ng-show="promptReload"> <button type="button" class="btn btn-info" ng-click="errRet(true)">
+                    <div class="fas fa-redo"></div> Recarregar
+                </button> </p>
+            <p ng-show="promptReload"> <button type="button" class="btn btn-info"
+                    ng-click="goHome();dados.CONTROLE.STATUS=-1;modalAlertShow=false;promptReload=false;">
+                    <div class="fas fa-home"></div> Página inicial
+                </button> </p>
+            <hr>
+            <p class="mb-0"> <small>BRCondomínio</small> </p>
+        </div>
+    </div> <noscript>
+        <style type="text/css">
+            aside,
+            header,
+            main,
+            .preloader {
+                display: none !important
+            }
+        </style>
+        <div align="center">
+            <h1>Seu navegador não está com Javascript habilitado.</h1>
+            <p>Habilite e depois recarregue a página.</p>
+        </div>
+    </noscript>
+    <div class="spinnerLoaderback" ng-hide="hideLoader"> </div>
+    <div class="spinnerLoader" ng-hide="hideLoader">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+    <div class="spinner" ng-show="busy" style="z-index: 995;">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+    <aside class="sidebar sidebar-icons-right sidebar-icons-boxed sidebar-expand-lg" id="sidebar"
+        ng-include="RemoteURL+'sidebar.html'"></aside>
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-btn sidebar-toggler"> <i ng-init="pulse=true" ng-class="{'radius-pulse':pulse}"
+                    ng-click="pulse=false">&#9776;</i> </div> <a class="topbar-btn d-none d-md-block" href=""
+                data-provide="fullscreen" title="Tela cheia"> <i
+                    class="material-icons fullscreen-default">fullscreen</i> <i
+                    class="material-icons fullscreen-active">fullscreen_exit</i> </a>
+        </div>
+        <div class="topbar-right"> <a class="topbar-btn" href="" id="quickview" style="display: none;"> <i
+                    class="ti-help-alt"></i> </a>
+            <div> <a href="" ng-click="hideLoader = false; ReloadAll();" title="Recarregar dados"
+                    style="color: rgba(97, 106, 120, 0.7) !important;"> <i class="fas fa-sync"></i> </a> </div>
+            <div class="topbar-divider" style="margin: 10px 11px 10px 0 !important;"></div>
+            <ul class="topbar-btns">
+                <li class="dropdown">
+                    <div class="topbar-btn" data-toggle="dropdown"> <img class="avatar" src="images/avatar/1.jpg"
+                            alt="{{usuarioLogado}}" title="{{usuarioLogado}}"> </div>
+                    <div class="dropdown-menu dropdown-menu-right" style="margin-top: -43px !important"> <a
+                            class="dropdown-item"
+                            ng-click="busy=true;hideLoaderMain=false;hide=true;hideMenu();load_sidebar(editarCadastro);remove_style_persistente_sidebar();">
+                            <i class="ti-receipt"></i>Cadastro</a>
+                        <div ng-show="dbTrocaUnidadeTotal>1" class="dropdown-divider"></div> <a
+                            ng-show="dbTrocaUnidadeTotal>1" class="dropdown-item"
+                            ui-sref="trocar_unidade({provider:'troca_unidade.html'})" ui-sref-active="active"> <i
+                                class="ti-receipt"></i>Trocar de Unidade</a>
+                        <div class="dropdown-divider"></div> <a class="dropdown-item"
+                            ui-sref="trocar_senha({provider:'troca_senha.html'})" ui-sref-active="active"> <i
+                                class="ti-key"></i> Alterar senha </a>
+                        <div class="dropdown-divider"></div> <a class="dropdown-item" href="" ng-click="logOut()"> <i
+                                class="ti-power-off"></i> Desconectar </a>
+                    </div>
+                </li>
+                <div class="mt-20" data-toggle="tooltip">{{usuarioLogado | limitTo:15}}{{usuarioLogado.length > 15 ?
+                    '...' : null}}</div>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <div class="spinnerLoaderback" ng-hide="hideLoaderMain" style="z-index: 996;"> </div>
+        <div class="spinnerLoader" ng-hide="hideLoaderMain" style="z-index: 997;">
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>
+        </div>
+        <div ng-hide="hide">
+            <header class="header bg-img" style="background-image: url(images/gallery/01-1920x1280.jpg)">
+                <div class="header-info h-250px mb-0">
+                    <div class="logo-imob"> <img
+                            ng-src="https://www.brcondominio.com.br/br1/imagens/condominio/logo_{{cli_id}}.png"
+                            alt="Logomarca"> </div>
+                    <div class="media align-items-end bg-white opacity-80 h-90px">
+                        <div class="media-body">
+                            <h3 class="text-dark opacity-90"> <strong>{{nome_cliente}}</strong> </h3> <small
+                                class="text-dark opacity-70">{{bairro_cliente}},
+                                {{cidade_cliente}}-{{uf_cliente}}</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="container-fluid" style="padding-left: 0;padding-right: 0;"> <ui-view id="ui_view"></ui-view> </div>
+        <footer class="site-footer" ng-show="(fimRegistros && !insert_box)">
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="text-center text-md-center"> FIM DOS REGISTROS </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <div id="qv-global" class="quickview" style="display: none;">
+        <div class="spinner-linear">
+            <div class="line"></div>
+        </div>
+        <div id="qv-close">X</div>
+        <div id="qv-global-content"></div>
+    </div>
+    <script type="text/javascript">var indexver = 2;</script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery.photoswipe-global.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/photoswipe-ui-default.js"></script>
+    <script src="js/typeahead.jquery.min.js"></script>
+    <script src="js/bloodhound.min.js"></script>
+    <script src="js/screenfull.js"></script>
+    <script src="js/lity.js"></script>
+    <script src="js/perfect-scrollbar.jquery.js"></script>
+    <script src="js/moment.min.js"></script>
+    <script src="js/moment-with-locales.js"></script>
+    <script src="js/angular.min.js"></script>
+    <script src="js/angular-locale_pt-br.js"></script>
+    <script src="js/angular-ui-router.min.js"></script>
+    <script src="js/angular-animate.min.js"></script>
+    <script src="js/ng-infinite-scroll.min.js"></script>
+    <script src="js/datetimepicker.js"></script>
+    <script src="js/rzslider.min.js"></script>
+    <script src="js/colorPicker.js"></script>
+    <script src="js/mask.min.js"></script>
+    <script src="js/address.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/angular-sanitize.min.js"></script>
+    <script src="js/angular-input-masks-standalone.js"></script>
+    <script src="js/photoswipe.js"></script>
+    <script src="js/photoswipe-ui-default.js"></script>
+    <script src="js/angular-photoswipe.js"></script>
+    <script src="js/interact.js"></script>
+    <script src="js/ui-bootstrap.min.js"></script>
+    <script src="js/bootstrap-colorpicker-module.min.js"></script>
+    <script src="js/angular-bootstrap-calendar-tpls.min.js"></script>
+    <script src="js/angular-timer-all.min.js"></script>
+    <script src="js/chart.min.js"></script>
+    <script src="js/angular-chart.min.js"></script>
+    <script src="js/ng-file-upload-shim.min.js"></script>
+    <script src="js/ng-file-upload.min.js"></script>
+    <script src="js/worker.min.js"></script>
+    <script src="js/swiper.js"></script>
+    <script src="js/angular-ui-swiper.js"></script>
+    <script src="js/cropper.js"></script>
+    <script src="js/jquery-cropper.js"></script>
+    <script src="js/ngDraggable.min.js"></script>
+    <script src="js/main.min.js"></script>
+    <script src="js/bootstrap_main.min.js"></script>
+    <script src="js/daygrid_main.min.js"></script>
+    <script src="js/list_main.min.js"></script>
+    <script src="js/timegrid_main.min.js"></script>
+    <script src="js/calendar-locales-all.min.js"></script>
+    <script src="js/moment-timezone-with-data.js"></script>
+    <script src="js/ydn.db-is-core-qry.min.js"></script>
+    <script src="https://www.brcondominio.com.br/br1/app/js/init-remote.js"></script>
+    <script
+        type="text/javascript">var jquery = true; var CSS3 = true; var HTML5 = true; if (typeof tpverjs === undefined || typeof tpverjs == "undefined" || tpverjs === null) { location = "login.html"; } else { window.onload = function () { if (typeof jQuery === undefined || typeof jQuery == "undefined") { jquery = false; } try { if (!document.createElement("canvas").getContext && !document.createElement("canvas").getContext("2d")) { HTML5 = false; } } catch (err) { } try { if (document.body.style.transition === undefined) { CSS3 = false; } } catch (err) { } if (CSS3 === false || HTML5 === false || jquery === false) { aside = document.getElementsByTagName("aside")[0]; aside.style.display = "none"; header = document.getElementsByTagName("header")[0]; header.style.display = "none"; header2 = document.getElementsByTagName("header")[1]; header2.style.display = "none"; main = document.getElementsByTagName("main")[0]; main.style.display = "none"; loader = document.getElementById("preloader"); loader.style.display = "none"; div = document.createElement("div"); div.setAttribute("align", "center"); h2 = document.createElement("h2"); h2text1 = document.createTextNode("O navegador que você está utilizando não é compatível com este sistema, prefira navegadores modernos como Mozilla Firefox e Google Chrome que são compatíveis, veja abaixo os recursos necessários:"); h2.appendChild(h2text1); h2.style.padding = "100px"; p = document.createElement("p"); p.style.whiteSpace = "pre"; p.style.wordWrap = "break-word"; div.appendChild(h2); div.style.height = "5000px"; body = document.getElementsByTagName("body")[0]; body.style.position = "relative"; body.style.width = "100%"; body.style.overflow = "hidden"; body.style.overflowX = "hidden"; body.style.overflowY = "hidden"; jquery === false ? p.appendChild(document.createTextNode("\r\n- jQuery")) : null; CSS3 === false ? p.appendChild(document.createTextNode("\r\n- CSS3")) : null; HTML5 === false ? p.appendChild(document.createTextNode("\r\n- HTML5")) : null; h2.appendChild(p); body.insertBefore(div, body.firstChild); } }; }</script>
+    <script
+        type="text/javascript">if (typeof tpverjs === undefined || typeof tpverjs == "undefined" || tpverjs === null) { console.log("Problema de Conexão"); } else { let preloader = $(".preloader"); $(".preloader").length ? $(".preloader").fadeOut(1000) : null; +function ($, window) { var sidebar = {}; $(document).on("click", ".sidebar-toggler", function () { sidebar.open(); }); $(document).on("click", ".sidebar .menu-link", function () { var $submenu = $(this).next(".menu-submenu"); if ($submenu.length < 1) { return; } if ($submenu.is(":visible")) { $submenu.slideUp(function () { $(".sidebar .menu-item.open").removeClass("open"); }); $(this).removeClass("open"); return; } $(".sidebar .menu-submenu:visible").slideUp(); $(".sidebar .menu-link").removeClass("open"); $submenu.slideToggle(function () { $(".sidebar .menu-item.open").removeClass("open"); }); $(this).addClass("open"); }); sidebar.toggleFold = function () { $("body").toggleClass("sidebar-folded"); }; sidebar.fold = function () { $("body").addClass("sidebar-folded"); }; sidebar.unfold = function () { $("body").removeClass("sidebar-folded"); }; sidebar.open = function () { $("body").addClass("sidebar-open").prepend('<div onclick="sidebar.close();" class="app-backdrop backdrop-sidebar"></div>'); }; sidebar.close = function () { $("body").removeClass("sidebar-open"); $(".backdrop-sidebar").remove(); }; window.sidebar = sidebar; $(".swiper-slide").photoSwipe(); var mySwiper = new Swiper(".swiper-container", { slidesPerView: 4, spaceBetween: 8, pagination: ".swiper-pagination", paginationClickable: true, enableKeyboard: false }); var mySwiper = $(".swiper-container").addClass("swiper-pagination-outside"); if (window["screenfull"] === undefined) { return; } if (!screenfull.enabled) { return; } var selector = '[data-provide~="fullscreen"]'; $(selector).each(function () { $(this).data("fullscreen-default-html", $(this).html()); }); document.addEventListener(screenfull.raw.fullscreenchange, function () { if (screenfull.isFullscreen) { $(selector).each(function () { $(this).addClass("is-fullscreen"); }); } else { $(selector).each(function () { $(this).removeClass("is-fullscreen"); }); } }); $(document).on("click", selector, function () { screenfull.toggle(); }); $("#quickview").click(function () { $(".spinner-linear").fadeIn(); $("#qv-global").addClass("reveal"); $("#qv-global-content").load("_ajuda-global.cfm", function () { $("#qv-global-content").perfectScrollbar(); setTimeout(function () { $(".spinner-linear").fadeOut(); }, 1000); }); }); $("#qv-close").click(function () { $("#qv-global").removeClass("reveal"); }); }(jQuery, window); $(function () { $('[data-toggle="tooltip"]').tooltip(); }); }</script>
+    <iframe id="FrameAcao" ng-src="{{frameURL}}" name="FrameAcao" style="width:0;height:0;border:0px">Teste</iframe>
+    <script src="cordova.js"></script>
+    <!-- FCM Debug Script -->
+    <script src="js/fcm-debug.js"></script>
+    <!-- FCM Test Script -->
+    <script src="js/fcm-test.js"></script>
+</body>
+
+</html>

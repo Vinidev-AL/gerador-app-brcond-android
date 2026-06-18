@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget android-packageName="br.com.garantcon.app" android-versionCode="1" defaultlocale="pt-BR" id="br.com.garantcon.garantcon" ios-CFBundleIdentifier="br.com.garantcon.garantcon" ios-CFBundleVersion="1.0.0" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>GARANTCON</name>
+    <description>
+        Aplicativo do Condominio (Boletos, Reservas, Acessos etc).
+    </description>
+    <author email="suporte@brcondominio.com.br" href="https://www.brcondominio.com.br">
+        BRWEB - BRCondominio
+    </author>
+    <content src="login.html" />
+    <preference name="StatusBarStyle" value="default" />
+    <preference name="ShowSplashScreenSpinner" value="false" />
+    <preference name="SplashScreen" value="none" />
+    
+    <!-- AO ADICIONAR A PLATAFORMA ANDROID USE: cordova platform add android@14.0.1 -->
+ <platform name="android">
+       <icon density="mdpi" src="resources/android/icon/mipmap-mdpi/ic_launcher.png" foreground="resources/android/icon/mipmap-mdpi/ic_launcher_foreground.png" background="resources/android/icon/mipmap-mdpi/ic_launcher_background.png" />
+        <icon density="hdpi" src="resources/android/icon/mipmap-hdpi/ic_launcher.png" foreground="resources/android/icon/mipmap-hdpi/ic_launcher_foreground.png" background="resources/android/icon/mipmap-hdpi/ic_launcher_background.png" />
+        <icon density="xhdpi" src="resources/android/icon/mipmap-xhdpi/ic_launcher.png" foreground="resources/android/icon/mipmap-xhdpi/ic_launcher_foreground.png" background="resources/android/icon/mipmap-xhdpi/ic_launcher_background.png" />
+        <icon density="xxhdpi" src="resources/android/icon/mipmap-xxhdpi/ic_launcher.png" foreground="resources/android/icon/mipmap-xxhdpi/ic_launcher_foreground.png" background="resources/android/icon/mipmap-xxhdpi/ic_launcher_background.png" />
+        <icon density="xxxhdpi" src="resources/android/icon/mipmap-xxxhdpi/ic_launcher.png" foreground="resources/android/icon/mipmap-xxxhdpi/ic_launcher_foreground.png" background="resources/android/icon/mipmap-xxxhdpi/ic_launcher_background.png" />
+        <preference name="Orientation" value="default" />
+        <preference name="SplashScreenDelay" value="0" />
+        
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/splash-android.png" />
+        
+        <allow-intent href="market:*" />
+        <preference name="android-minSdkVersion" value="24" />
+        <preference name="android-compileSdkVersion" value="35" />
+        <preference name="android-targetSdkVersion" value="35" />
+        <preference name="GradlePluginVersion" value="7.4.2" />
+        <preference name="AndroidGradleVersion" value="7.6" />
+        <preference name="AndroidXEnabled" value="true" />
+        <preference name="AndroidLaunchMode" value="singleInstance" />
+        <preference name="AndroidInsecureFileModeEnabled" value="true" />
+        <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+        <preference name="AndroidEdgeToEdge" value="false" />
+        <preference name="android-edgeToEdge" value="false" />
+    </platform>
+    
+    <platform name="ios">
+        <preference name="Orientation" value="all" />
+        <preference name="StatusBarOverlaysWebView" value="false" />
+        <preference name="StatusBarBackgroundColor" value="#ffffff" />
+        <preference name="StatusBarStyle" value="default" />
+        <preference name="DisallowOverscroll" value="true" />
+        <preference name="ScrollEnabled" value="true" />
+        <icon height="167" src="resources/ios/icon/icon-83.5@2x.png" width="167" />
+        <icon height="76" src="resources/ios/icon/icon-76.png" width="76" />
+        <icon height="152" src="resources/ios/icon/icon-76@2x.png" width="152" />
+        <icon height="72" src="resources/ios/icon/icon-72.png" width="72" />
+        <icon height="144" src="resources/ios/icon/icon-72@2x.png" width="144" />
+        <icon height="60" src="resources/ios/icon/icon-60.png" width="60" />
+        <icon height="120" src="resources/ios/icon/icon-60@2x.png" width="120" />
+        <icon height="180" src="resources/ios/icon/icon-60@3x.png" width="180" />
+        <icon height="50" src="resources/ios/icon/icon-50.png" width="50" />
+        <icon height="100" src="resources/ios/icon/icon-50@2x.png" width="100" />
+        <icon height="40" src="resources/ios/icon/icon-40.png" width="40" />
+        <icon height="80" src="resources/ios/icon/icon-40@2x.png" width="80" />
+        <icon height="120" src="resources/ios/icon/icon-40@3x.png" width="120" />
+        <icon height="57" src="resources/ios/icon/icon.png" width="57" />
+        <icon height="114" src="resources/ios/icon/icon@2x.png" width="114" />
+        <icon height="29" src="resources/ios/icon/icon-small.png" width="29" />
+        <icon height="58" src="resources/ios/icon/icon-small@2x.png" width="58" />
+        <icon height="87" src="resources/ios/icon/icon-small@3x.png" width="87" />
+        <icon height="1024" src="resources/ios/icon/icon-1024.png" width="1024" />
+    </platform>
+    
+    <access minimum-tls-version="TLSv1.1" origin="https://www.brcondominio.com.br/*" requires-certificate-transparency="false" requires-forward-secrecy="true" />
+    <access origin="cdvfile://*" />
+    <access origin="file:///*" />
+    <access origin="https://localhost/*" />
+    <allow-navigation href="https://www.brcondominio.com.br/*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="tel:*" />
+    <allow-intent href="sms:*" />
+    <allow-intent href="mailto:*" />
+    <allow-intent href="geo:*" />
+    
+    <platform name="ios">
+        <allow-intent href="itms:*" />
+        <allow-intent href="itms-apps:*" />
+        <config-file parent="NSCameraUsageDescription" target="*-Info.plist">
+            <string>Camera necessaria para registro de ocorrencias, leitura de medidores, acesso com QRCode entre outros.</string>
+        </config-file>
+        <config-file parent="NSLocationAlwaysUsageDescription" target="*-Info.plist">
+            <string>Utilizado para detectar a aproximacao ao condominio.</string>
+        </config-file>
+        <config-file parent="NSLocationWhenInUseUsageDescription" target="*-Info.plist">
+            <string>Utilizado para detectar se realmentes encontra-se no condominio.</string>
+        </config-file>
+        <config-file parent="NFCReaderUsageDescription" target="*-Info.plist">
+            <string>Utilizado para entrada e saida segura ao condominio.</string>
+        </config-file>
+        <config-file parent="NSPhotoLibraryUsageDescription" target="*-Info.plist">
+            <string>Fotos podem ser utilizadas para registro de ocorrencias, leitura de medidores, entre outros.</string>
+        </config-file>
+        <preference name="WKWebViewOnly" value="true" />
+        <feature name="CDVWKWebViewEngine">
+            <param name="ios-package" value="CDVWKWebViewEngine" />
+        </feature>
+        <preference name="CordovaWebViewEngine" value="CDVWKWebViewEngine" />
+        <preference name="AllowBackForwardNavigationGestures" value="true" />
+        <preference name="Allow3DTouchLinkPreview" value="false" />
+    </platform>
+    
+    <preference name="AndroidPersistentFileLocation" value="Internal" />
+    <preference name="AndroidXEnabled" value="true" />
+</widget>
+ 

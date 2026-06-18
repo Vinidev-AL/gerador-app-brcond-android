@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src *; img-src 'self' data: content:; connect-src 'self' https://www.brcondominio.com.br https://www.google.com https://fonts.googleapis.com https://fonts.gstatic.com;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>Sem Conexão</title>
+    <style>
+        /* Importa uma fonte similar à do exemplo para um visual mais moderno */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        /* Define as cores principais em variáveis para fácil manutenção */
+        :root {
+            --primary-blue: #0052FF;
+            --dark-text: #1E293B;
+            --light-text: #475569;
+            --background: #F8FAFC;
+            --error-red: #d32f2f;
+            /* Cor de erro usada no JS */
+        }
+
+        .logo {
+            max-width: 70vw;
+            margin-bottom: 30px;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--light-text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;
+            /* Ocupa a altura inteira da tela */
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--dark-text);
+            font-size: 2rem;
+            /* 32px */
+            font-weight: 700;
+            margin: 0 0 16px 0;
+        }
+
+        p {
+            font-size: 1rem;
+            /* 16px */
+            line-height: 1.5;
+            max-width: 400px;
+            /* Evita que o texto fique muito largo em telas grandes */
+            margin: 0 0 16px 0;
+        }
+
+        #feedbackMessage {
+            min-height: 24px;
+            /* Evita que o layout "pule" quando a mensagem aparece */
+            font-weight: 500;
+            margin-bottom: 24px;
+            /* A cor é alterada dinamicamente via JavaScript, mas definimos um padrão */
+            color: var(--primary-blue);
+        }
+
+        #retryButton {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            /* Cantos arredondados */
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            text-transform: uppercase;
+            /* Caixa alta como no exemplo */
+            letter-spacing: 0.5px;
+            margin-bottom: 40px;
+        }
+
+        #retryButton:hover {
+            /* Um tom de azul um pouco mais escuro para o efeito hover */
+            background-color: #0045d1;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="offline-screen" class="error-container">
+        <img class="logo" src="./icone-br.png" alt="Logo">
+        <h1>Sem Conexão com a Internet!</h1>
+        <p>Não foi possível carregar o aplicativo. Por favor, verifique sua conexão.</p>
+        <p id="feedbackMessage" class="loading-feedback">Verificando conexão...</p>
+        <button id="retryButton">Tentar Novamente</button>
+    </div>
+
+    <script>
+        // Seu script JavaScript permanece aqui...
+        // let REMOTE_APP_URL_GLOBAL = 'http://192.168.1.9:4200'; // Valor padrão
+        let REMOTE_APP_URL_GLOBAL = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4'; // Valor padrão
+        const offlineScreen = document.getElementById('offline-screen');
+        const retryButton = document.getElementById('retryButton');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+
+        // Variável para controlar se o deviceready já foi disparado
+        let deviceReadyFired = false;
+        let deviceReadyTimeout;
+
+        // Aguarda o evento Cordova 'deviceready'
+        document.addEventListener('deviceready', function () {
+            console.log('Cordova deviceready disparado. Iniciando script offline.html.');
+            deviceReadyFired = true;
+            clearTimeout(deviceReadyTimeout);
+
+            // Inicializa REMOTE_APP_URL_GLOBAL se necessário
+            try {
+                REMOTE_APP_URL_GLOBAL = (window.Android && typeof window.Android.getServerUrl === 'function')
+                    ? window.Android.getServerUrl()
+                    : 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4';
+            } catch (error) {
+                console.log('Erro ao obter URL do servidor:', error);
+                REMOTE_APP_URL_GLOBAL = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4';
+            }
+            setupNetworkListenerCordova();
+            setTimeout(window.tryLoadRemoteApp, 1000);
+        }, false);
+
+        // Timeout para caso deviceready não dispare (fallback para desenvolvimento)
+        deviceReadyTimeout = setTimeout(function () {
+            if (!deviceReadyFired) {
+                console.log('Timeout deviceready - Iniciando modo desenvolvimento');
+                setTimeout(window.tryLoadRemoteApp, 1000);
+            }
+        }, 3000);
+
+        // Listener Cordova para eventos de rede
+        function setupNetworkListenerCordova() {
+            document.addEventListener('online', function () {
+                showFeedback('Internet reconectada. Tentando recarregar automaticamente...');
+                setTimeout(window.tryLoadRemoteApp, 1500);
+            }, false);
+            document.addEventListener('offline', function () {
+                showFeedback('Conexão perdida novamente. Verifique sua internet.', true);
+            }, false);
+        }
+
+        function showFeedback(message, isError = false) {
+            feedbackMessage.textContent = message;
+            feedbackMessage.style.color = isError ? 'var(--error-red)' : 'var(--primary-blue)';
+            feedbackMessage.style.display = 'block';
+        }
+
+        // Função para verificar conectividade usando fetch como fallback
+        async function checkConnectivity() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+                // Testa com uma imagem pequena primeiro
+                const response = await fetch('https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4', {
+                    method: 'HEAD',
+                    cache: 'no-cache',
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+                return response.ok || response.type === 'opaque';
+            } catch (error) {
+                console.log('Teste de conectividade falhou:', error);
+                // Tenta um teste alternativo com GET
+                try {
+                    const response = await fetch('https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4', {
+                        method: 'HEAD',
+                        mode: 'no-cors',
+                        cache: 'no-cache'
+                    });
+                    return true;
+                } catch (altError) {
+                    console.log('Teste alternativo falhou:', altError);
+                    return false;
+                }
+            }
+        }
+
+        // Definir tryLoadRemoteApp no escopo global (window)
+        window.tryLoadRemoteApp = async () => {
+            showFeedback('Verificando conexão...');
+
+            // Primeiro, verifica se há conexão de rede básica
+            let hasNetworkConnection = navigator.onLine;
+
+            if (navigator.connection) {
+                const networkState = navigator.connection.type;
+                if (typeof Connection !== 'undefined') {
+                    hasNetworkConnection = networkState !== Connection.NONE && networkState !== Connection.UNKNOWN;
+                } else {
+                    hasNetworkConnection = networkState !== 'none' && networkState !== 'unknown';
+                }
+            }
+
+            if (!hasNetworkConnection) {
+                showFeedback('Sem conexão de rede. Ative o WiFi ou dados móveis.', true);
+                return;
+            }
+
+            // Se há conexão de rede, testa conectividade real
+            showFeedback('Testando conectividade com servidor...');
+            const realConnectivity = await checkConnectivity();
+
+            if (realConnectivity) {
+                showFeedback('Conectado! Carregando aplicação...');
+                setTimeout(() => {
+                    window.location.href = REMOTE_APP_URL_GLOBAL;
+                }, 800);
+            } else {
+                showFeedback('Servidor indisponível. Tente novamente em alguns segundos.', true);
+            }
+        };
+
+        // Configurar o listener do botão
+        if (retryButton) {
+            retryButton.addEventListener('click', window.tryLoadRemoteApp);
+        }
+
+        // Se estiver rodando em navegador, inicia verificação após 1s
+        if (typeof cordova === 'undefined') {
+            setTimeout(window.tryLoadRemoteApp, 1000);
+        }
+
+    </script>
+</body>
+
+</html>

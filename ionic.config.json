@@ -1,0 +1,7 @@
+{
+  "name": "appgarantcon",
+  "type": "custom",
+  "integrations": {
+    "cordova": {}
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br" ng-app="login-app">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:; connect-src 'self' https://www.brcondominio.com.br https://www.google.com;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <link href="css/font.css" rel="stylesheet">
+  <!-- Styles -->
+  <link href="css/style.css" rel="stylesheet">
+
+
+
+  <script>
+    // Aguarda o dispositivo estar pronto
+    document.addEventListener('deviceready', onDeviceReady, false);
+
+    function onDeviceReady() {
+      console.log('Device ready - Aguardando 2 segundos antes de verificar conectividade');
+
+      // Adiciona listeners para mudanças de conectividade
+      document.addEventListener("offline", onOffline, false);
+      document.addEventListener("online", onOnline, false);
+
+      // Aguarda 2 segundos antes de iniciar verificação para evitar falsos positivos
+      setTimeout(() => {
+        console.log('Iniciando verificação de conectividade...');
+        startConnectivityCheck();
+      }, 2000);
+    }
+
+    function startConnectivityCheck() {
+      // Primeira verificação imediata
+      checkOnlineStatus();
+      // Verifica a cada 10 segundos (menos agressivo)
+      setInterval(checkOnlineStatus, 10000);
+    }
+
+    function checkOnlineStatus() {
+      let isOnline = false;
+
+      // Primeira verificação: navigator.onLine
+      if (navigator.onLine) {
+        // Segunda verificação: plugin Cordova Network Information
+        if (navigator.connection) {
+          const networkState = navigator.connection.type;
+          console.log('Tipo de conexão:', networkState);
+
+          // Verifica se não é "NONE" ou "UNKNOWN"
+          if (typeof Connection !== 'undefined') {
+            isOnline = networkState !== Connection.NONE && networkState !== Connection.UNKNOWN;
+          } else {
+            // Fallback se as constantes não estiverem disponíveis
+            isOnline = networkState !== 'none' && networkState !== 'unknown';
+          }
+        } else {
+          // Fallback para navegadores web
+          isOnline = true;
+        }
+      }
+
+      console.log('Status de conectividade:', isOnline ? 'Online' : 'Offline');
+
+      if (isOnline) {
+        // Terceira verificação: teste real de conectividade (só se as verificações básicas passaram)
+        testRealConnectivity();
+      } else {
+        // Só redireciona para offline se realmente não tiver conexão de rede
+        console.log('Sem conexão de rede detectada');
+        showOfflineMessage();
+      }
+    }
+
+    function testRealConnectivity() {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000); // Reduzido para 5 segundos
+
+      fetch("https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8", {
+        method: "HEAD",
+        cache: "no-cache",
+        signal: controller.signal
+      })
+        .then(response => {
+          clearTimeout(timeoutId);
+          if (response.ok || response.type === 'opaque') {
+            // Conexão confirmada - redireciona
+            console.log('Conectividade confirmada - Redirecionando para app...');
+            window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8';
+          } else {
+            console.log('Resposta não OK, tentando teste alternativo...');
+            testAlternativeConnectivity();
+          }
+        })
+        .catch(error => {
+          clearTimeout(timeoutId);
+          console.log('Erro na verificação primária:', error);
+          testAlternativeConnectivity();
+        });
+    }
+
+    function testAlternativeConnectivity() {
+      // Teste alternativo com Google
+      fetch("https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8", {
+        method: "HEAD",
+        mode: "no-cors",
+        cache: "no-cache"
+      })
+        .then(() => {
+          console.log('Conectividade alternativa confirmada - Redirecionando...');
+          window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8';
+        })
+        .catch(error => {
+          console.log('Teste alternativo falhou:', error);
+          showOfflineMessage();
+        });
+    }
+
+    function showOfflineMessage() {
+      console.log('Dispositivo offline - Redirecionando para tela offline');
+      // Redireciona para a tela offline em vez de mostrar um alert
+      window.location.href = 'offline.html';
+    }
+
+    function onOffline() {
+      console.log('Evento offline detectado');
+      showOfflineMessage();
+    }
+
+    function onOnline() {
+      console.log('Evento online detectado - Verificando conectividade...');
+      setTimeout(checkOnlineStatus, 1000); // Aguarda 1 segundo antes de verificar
+    }
+
+    // Fallback para navegadores web (desenvolvimento)
+    if (typeof cordova === 'undefined') {
+      console.log('Modo desenvolvimento - Iniciando verificação após 1 segundo');
+      setTimeout(startConnectivityCheck, 1000);
+    }
+  </script>
+
+
+
+  </script>
+
+</head>
+
+<body>
+
+  <div class="spinnerLoader">
+    <div class="bounce1"></div>
+    <div class="bounce2"></div>
+    <div class="bounce3"></div>
+  </div>
+</body>
+
+</html>
