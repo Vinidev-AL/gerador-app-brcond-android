@@ -192,13 +192,12 @@ public class CameraLauncher extends CordovaPlugin implements MediaScannerConnect
                     this.callTakePicture(destType, encodingType);
                 }
                 else if ((this.srcType == PHOTOLIBRARY) || (this.srcType == SAVEDPHOTOALBUM)) {
-                    // FIXME: Stop always requesting the permission
-                    String[] permissions = getPermissions(true, mediaType);
-                    if(!hasPermissions(permissions)) {
-                        PermissionHelper.requestPermissions(this, SAVE_TO_ALBUM_SEC, permissions);
-                    } else {
-                        this.getImage(this.srcType, destType);
-                    }
+                    // Selecting from the gallery uses the Android Photo Picker /
+                    // ACTION_GET_CONTENT, which return a single item with temporary read
+                    // access and require NO runtime permission. We therefore no longer
+                    // request READ_MEDIA_IMAGES / READ_MEDIA_VIDEO here (Google Play does
+                    // not allow those permissions for occasional media access).
+                    this.getImage(this.srcType, destType);
                 }
             }
             catch (IllegalArgumentException e)
@@ -225,22 +224,13 @@ public class CameraLauncher extends CordovaPlugin implements MediaScannerConnect
     private String[] getPermissions(boolean storageOnly, int mediaType) {
         ArrayList<String> permissions = new ArrayList<>();
 
-        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Android API 33 and higher
-            switch (mediaType) {
-                case PICTURE:
-                    permissions.add(Manifest.permission.READ_MEDIA_IMAGES);
-                    break;
-                case VIDEO:
-                    permissions.add(Manifest.permission.READ_MEDIA_VIDEO);
-                    break;
-                default:
-                    permissions.add(Manifest.permission.READ_MEDIA_IMAGES);
-                    permissions.add(Manifest.permission.READ_MEDIA_VIDEO);
-                    break;
-            }
-        } else {
-            // Android API 32 or lower
+        // Reading images/videos from the gallery is handled by the Android Photo Picker /
+        // ACTION_GET_CONTENT and needs no permission. Saving a captured photo to the album
+        // (saveToPhotoAlbum) is done through the MediaStore from Android 10 (API 29) on, which
+        // also needs no permission. Only legacy devices (API 28 and lower) still require the
+        // storage permissions, so we never request READ_MEDIA_IMAGES / READ_MEDIA_VIDEO.
+        if (android.os.Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            // Android API 28 or lower
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
             permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
         }
@@ -395,10 +385,30 @@ public class CameraLauncher extends CordovaPlugin implements MediaScannerConnect
     // TODO: Images selected from SDCARD don't display correctly, but from CAMERA ALBUM do!
     // TODO: Images from kitkat filechooser not going into crop function
     public void getImage(int srcType, int returnType) {
-        Intent intent = new Intent();
-        String title = GET_PICTURE;
         croppedUri = null;
         croppedFilePath = null;
+
+        // Preferred path (no in-app crop): use the Android Photo Picker on devices that
+        // support it. Both the Photo Picker (ACTION_PICK_IMAGES) and ACTION_GET_CONTENT
+        // return a single item with temporary read access and require NO runtime
+        // permission, which is what Google Play now mandates for occasional media access.
+        if (!this.allowEdit && isPhotoPickerAvailable()) {
+            Intent pickerIntent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+            if (this.mediaType == PICTURE) {
+                pickerIntent.setType("image/*");
+            } else if (this.mediaType == VIDEO) {
+                pickerIntent.setType("video/*");
+            }
+            // For ALLMEDIA the type is left unset so both images and videos are shown.
+            if (this.cordova != null) {
+                this.cordova.startActivityForResult((CordovaPlugin) this, pickerIntent,
+                        (srcType + 1) * 16 + returnType + 1);
+            }
+            return;
+        }
+
+        Intent intent = new Intent();
+        String title = GET_PICTURE;
         if (this.mediaType == PICTURE) {
             intent.setType("image/*");
             if (this.allowEdit) {
@@ -439,6 +449,17 @@ public class CameraLauncher extends CordovaPlugin implements MediaScannerConnect
             this.cordova.startActivityForResult((CordovaPlugin) this, Intent.createChooser(intent,
                     new String(title)), (srcType + 1) * 16 + returnType + 1);
         }
+    }
+
+    /**
+     * Whether the Android Photo Picker (MediaStore.ACTION_PICK_IMAGES) can be used.
+     * It is guaranteed on Android 13+ (API 33). Selecting media through it grants
+     * temporary read access to the chosen item without any READ_MEDIA_* permission.
+     *
+     * @return true if the Photo Picker is available on this device
+     */
+    private boolean isPhotoPickerAvailable() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU;
     }
 
     /**

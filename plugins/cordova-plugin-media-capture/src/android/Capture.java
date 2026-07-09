@@ -287,7 +287,9 @@ public class Capture extends CordovaPlugin {
      * Sets up an intent to capture images.  Result handled by onActivityResult()
      */
     private void captureImage(Request req) {
-        if (isMissingCameraPermissions(req, Manifest.permission.READ_MEDIA_IMAGES)) return;
+        // Capturing a new photo via ACTION_IMAGE_CAPTURE needs no gallery read permission,
+        // so READ_MEDIA_IMAGES is no longer requested (Google Play photo/video policy).
+        if (isMissingCameraPermissions(req, null)) return;
 
         // Save the number of images currently on disk for later
         this.numPics = queryImgDB(whichContentStore()).getCount();
@@ -309,7 +311,9 @@ public class Capture extends CordovaPlugin {
      * Sets up an intent to capture video.  Result handled by onActivityResult()
      */
     private void captureVideo(Request req) {
-        if (isMissingCameraPermissions(req, Manifest.permission.READ_MEDIA_VIDEO)) return;
+        // Capturing a new video via ACTION_VIDEO_CAPTURE needs no gallery read permission,
+        // so READ_MEDIA_VIDEO is no longer requested (Google Play photo/video policy).
+        if (isMissingCameraPermissions(req, null)) return;
 
         Intent intent = new Intent(android.provider.MediaStore.ACTION_VIDEO_CAPTURE);
 

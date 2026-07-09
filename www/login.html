@@ -79,7 +79,7 @@
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 5000); // Reduzido para 5 segundos
 
-      fetch("https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8", {
+      fetch("https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=1754255E-5A77-4A71-B118-2BC64962B6C5", {
         method: "HEAD",
         cache: "no-cache",
         signal: controller.signal
@@ -89,7 +89,7 @@
           if (response.ok || response.type === 'opaque') {
             // Conexão confirmada - redireciona
             console.log('Conectividade confirmada - Redirecionando para app...');
-            window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8';
+            window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=1754255E-5A77-4A71-B118-2BC64962B6C5';
           } else {
             console.log('Resposta não OK, tentando teste alternativo...');
             testAlternativeConnectivity();
@@ -104,14 +104,14 @@
 
     function testAlternativeConnectivity() {
       // Teste alternativo com Google
-      fetch("https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8", {
+      fetch("https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=1754255E-5A77-4A71-B118-2BC64962B6C5", {
         method: "HEAD",
         mode: "no-cors",
         cache: "no-cache"
       })
         .then(() => {
           console.log('Conectividade alternativa confirmada - Redirecionando...');
-          window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=E95850AB-8D71-45C6-8936-602C28EB5DC8';
+          window.location.href = 'https://www.brcondominio.com.br/br1/app/login.html?AppMobile=4&id=1754255E-5A77-4A71-B118-2BC64962B6C5';
         })
         .catch(error => {
           console.log('Teste alternativo falhou:', error);

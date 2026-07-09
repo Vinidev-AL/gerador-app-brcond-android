@@ -1,3 +1,2 @@
-node_modules/
-platforms/
-gerador/config.json
+/node_modules
+/platforms

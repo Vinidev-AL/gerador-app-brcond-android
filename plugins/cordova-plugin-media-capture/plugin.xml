@@ -77,10 +77,13 @@ xmlns:android="http://schemas.android.com/apk/res/android"
         </config-file>
 
         <config-file target="AndroidManifest.xml" parent="/*">
+            <!-- Google Play Photo & Video Permissions policy: capturing a new photo or
+                 video via ACTION_IMAGE_CAPTURE / ACTION_VIDEO_CAPTURE does NOT require
+                 READ_MEDIA_IMAGES / READ_MEDIA_VIDEO, so those permissions were removed.
+                 Audio capture permissions are kept because they are not affected by the
+                 photo/video policy. -->
             <uses-permission android:name="android.permission.RECORD_AUDIO" />
             <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-            <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-            <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
             <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
         </config-file>

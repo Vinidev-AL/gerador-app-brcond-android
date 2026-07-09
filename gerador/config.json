@@ -1,0 +1,16 @@
+{
+  "lower_name": "garantcon",
+  "app_name": "GARANTCON",
+  "icon": "C:/Users/Admin/Downloads/Untitled/LOGO ANDROID.png",
+  "splash": "C:/Users/Admin/Downloads/Untitled/SPLASH ANDROID.png",
+  "logo": "C:/Users/Admin/Downloads/Adobe Express - file (2) 1.png",
+  "mipmaps": [
+    "C:/Users/Admin/Downloads/IconKitchen-Output (6)/android/res/mipmap-hdpi",
+    "C:/Users/Admin/Downloads/IconKitchen-Output (6)/android/res/mipmap-mdpi",
+    "C:/Users/Admin/Downloads/IconKitchen-Output (6)/android/res/mipmap-xhdpi",
+    "C:/Users/Admin/Downloads/IconKitchen-Output (6)/android/res/mipmap-xxhdpi",
+    "C:/Users/Admin/Downloads/IconKitchen-Output (6)/android/res/mipmap-xxxhdpi"
+  ],
+  "uuid": "1754255E-5A77-4A71-B118-2BC64962B6C5",
+  "output_dir": "C:/Users/Admin/Desktop/APLICATIVOS CLIENTES MARCELO"
+}

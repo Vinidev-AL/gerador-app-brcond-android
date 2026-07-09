@@ -55,9 +55,13 @@
             </feature>
         </config-file>
         <config-file target="AndroidManifest.xml" parent="/*">
+            <!-- Google Play Photo & Video Permissions policy: apps that only need
+                 occasional gallery access must NOT declare READ_MEDIA_IMAGES /
+                 READ_MEDIA_VIDEO. Gallery selection is handled through the Android
+                 Photo Picker / ACTION_GET_CONTENT, which require no runtime permission.
+                 WRITE_EXTERNAL_STORAGE is kept only for legacy devices (API <= 32)
+                 when saving a captured photo to the album. -->
             <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-            <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-            <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
         </config-file>
         <config-file target="AndroidManifest.xml" parent="application">
           <provider
